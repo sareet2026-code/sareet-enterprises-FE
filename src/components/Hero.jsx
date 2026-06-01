@@ -21,7 +21,7 @@ function Hero() {
       <Droplets className="pointer-events-none absolute left-[6%] bottom-[14%] -z-10 hidden size-16 text-brand-orange/25 animate-float lg:block" strokeWidth={1} />
       <FlaskRound className="pointer-events-none absolute right-[6%] bottom-[18%] -z-10 hidden size-20 text-white/10 animate-float-slow lg:block" strokeWidth={1} />
 
-      <div className="mx-auto flex min-h-screen max-w-7xl flex-col items-start justify-center px-5 pb-20 pt-28 sm:px-6 md:pt-32">
+      <div className="mx-auto flex min-h-screen max-w-7xl flex-col items-start justify-center px-5 pb-24 pt-28 sm:px-6 md:pt-32">
         <span className="mb-5 inline-flex items-center gap-2 rounded-full glass-dark px-4 py-1.5 text-[11px] font-medium tracking-wide text-white animate-fade-in sm:text-xs">
           <span className="size-2 rounded-full bg-brand-green animate-pulse" />
           Trusted Pan-India Chemical Supplier
@@ -62,26 +62,6 @@ function Hero() {
           >
             Contact Us
           </a>
-        </div>
-
-        <div className="mt-12 grid w-full max-w-3xl grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4 md:mt-16">
-          {[
-            ["20+", "Years"],
-            ["500+", "Clients"],
-            ["100+", "Products"],
-            ["Pan India", "Supply"],
-          ].map(([n, l]) => (
-            <div
-              key={l}
-              className="rounded-2xl border border-white/15 bg-[oklch(0.18_0.06_247)/0.55] p-4 text-white backdrop-blur-md animate-fade-up"
-              style={{ animationDelay: "320ms" }}
-            >
-              <div className="text-xl font-bold sm:text-2xl">{n}</div>
-              <div className="text-[10px] uppercase tracking-wider text-white/80 sm:text-xs">
-                {l}
-              </div>
-            </div>
-          ))}
         </div>
       </div>
 
