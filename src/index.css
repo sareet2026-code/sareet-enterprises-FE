@@ -1,0 +1,181 @@
+@import "tailwindcss";
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Poppins", ui-sans-serif, system-ui, sans-serif;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-brand-green: var(--brand-green);
+  --color-brand-blue: var(--brand-blue);
+  --color-brand-orange: var(--brand-orange);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+
+  --shadow-soft: 0 10px 30px -10px color-mix(in oklab, var(--brand-blue) 18%, transparent);
+  --shadow-glow: 0 20px 60px -20px color-mix(in oklab, var(--brand-green) 35%, transparent);
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-float-slow: float 10s ease-in-out infinite;
+  --animate-fade-up: fadeUp 0.7s ease-out both;
+  --animate-fade-in: fadeIn 0.6s ease-out both;
+  --animate-tilt: tilt 6s ease-in-out infinite;
+  --animate-pulse-ring: pulseRing 2.4s ease-out infinite;
+  --animate-shine: shine 2.8s ease-in-out infinite;
+  --animate-border-glow: borderGlow 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-22px) rotate(6deg); }
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+@keyframes tilt {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-6px) rotate(0.6deg); }
+}
+@keyframes pulseRing {
+  0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--brand-green) 45%, transparent); }
+  70% { box-shadow: 0 0 0 14px color-mix(in oklab, var(--brand-green) 0%, transparent); }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+@keyframes shine {
+  0% { transform: translateX(-120%) skewX(-20deg); }
+  60%, 100% { transform: translateX(220%) skewX(-20deg); }
+}
+@keyframes borderGlow {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 0.9; }
+}
+
+:root {
+  --radius: 0.875rem;
+
+  /* Brand */
+  --brand-green: oklch(0.68 0.16 154);       /* #1FA971 */
+  --brand-blue:  oklch(0.32 0.10 247);        /* #0D3B66 */
+  --brand-orange: oklch(0.74 0.17 50);        /* #FF8C42 */
+  --surface:     oklch(0.975 0.008 230);      /* #F5F9FC */
+  --ink:         oklch(0.27 0.04 257);        /* #1E293B */
+
+  --background: oklch(1 0 0);
+  --foreground: var(--ink);
+  --card: oklch(1 0 0);
+  --card-foreground: var(--ink);
+  --popover: oklch(1 0 0);
+  --popover-foreground: var(--ink);
+  --primary: var(--brand-green);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: var(--brand-blue);
+  --secondary-foreground: oklch(1 0 0);
+  --muted: var(--surface);
+  --muted-foreground: oklch(0.5 0.03 257);
+  --accent: var(--brand-orange);
+  --accent-foreground: oklch(1 0 0);
+  --destructive: oklch(0.6 0.22 27);
+  --destructive-foreground: oklch(1 0 0);
+  --border: oklch(0.92 0.012 240);
+  --input: oklch(0.92 0.012 240);
+  --ring: var(--brand-green);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html { scroll-behavior: smooth; }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.02em; }
+}
+
+@utility glass {
+  background: color-mix(in oklab, white 70%, transparent);
+  backdrop-filter: saturate(160%) blur(14px);
+  -webkit-backdrop-filter: saturate(160%) blur(14px);
+  border: 1px solid color-mix(in oklab, white 50%, transparent);
+}
+@utility glass-dark {
+  background: color-mix(in oklab, var(--brand-blue) 55%, transparent);
+  backdrop-filter: saturate(160%) blur(14px);
+  -webkit-backdrop-filter: saturate(160%) blur(14px);
+  border: 1px solid color-mix(in oklab, white 12%, transparent);
+}
+@utility gradient-brand {
+  background-image: linear-gradient(135deg, var(--brand-green) 0%, var(--brand-blue) 60%, var(--brand-orange) 120%);
+}
+@utility gradient-text {
+  background-image: linear-gradient(135deg, var(--brand-green), var(--brand-blue) 60%, var(--brand-orange));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@utility gradient-soft {
+  background-image:
+    radial-gradient(60% 60% at 10% 0%, color-mix(in oklab, var(--brand-green) 14%, transparent), transparent 60%),
+    radial-gradient(50% 50% at 100% 20%, color-mix(in oklab, var(--brand-orange) 14%, transparent), transparent 60%),
+    linear-gradient(180deg, var(--surface), white);
+}
+@utility card-elevated {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-2xl);
+  box-shadow: var(--shadow-soft);
+  transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+}
+@utility card-elevated-hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-glow);
+  border-color: color-mix(in oklab, var(--brand-green) 35%, var(--border));
+}
+@utility reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity .8s ease, transform .8s ease;
+}
+@utility reveal-in {
+  opacity: 1;
+  transform: translateY(0);
+}
