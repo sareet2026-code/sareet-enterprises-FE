@@ -90,7 +90,7 @@ function Contact() {
             </div>
 
             <InfoRow icon={MapPin} title="Address">
-              Bhutani Alphathum Tower - A 1071 Noida Sector 90 (201305)
+              Unit - 1071, Tower A, sector 90 Noida - 201305 Uttar Pradesh
             </InfoRow>
 
             <InfoRow icon={Phone} title="Phone">

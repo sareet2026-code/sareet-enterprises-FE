@@ -58,7 +58,7 @@ function Footer() {
           <ul className="mt-5 space-y-3 text-sm">
             <li className="flex items-start gap-3">
               <MapPin size={16} className="mt-1 text-brand-green" />
-              <span>Bhutani Alphathum Tower - A 1071 Noida Sector 90 (201305)</span>
+              <span>Unit - 1071, Tower A, sector 90 Noida - 201305 Uttar Pradesh</span>
             </li>
             <li className="flex items-start gap-3">
               <Phone size={16} className="mt-1 text-brand-green" />
